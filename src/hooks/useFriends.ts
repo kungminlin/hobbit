@@ -144,18 +144,16 @@ export function useFriendSearch(
 
             if (error) throw error
 
-            const mapped = (data ?? []).map((row) => {
-                const incoming = row.sent?.[0]
-                const outgoing = row.received?.[0]
-                const match = incoming ?? outgoing
+            // const mapped = (data ?? []).map((row) => {
+            //     const incoming = row.sent?.[0]
+            //     const outgoing = row.received?.[0]
+            //     const match = incoming ?? outgoing
 
-                return {
-                    ...row,
-                    friendship_status: match?.status ?? null,
-                }
-            })
-            
-            console.log(z.array(profileSchema).parse(data))
+            //     return {
+            //         ...row,
+            //         friendship_status: match?.status ?? null,
+            //     }
+            // })
 
             return z.array(profileSchema).parse(data)
         },

@@ -17,13 +17,13 @@ export function TrackingEditor({
 }: TrackingEditorProps) {
     const resetTracking = (newType: Tracking["tracking_type"]) => {
         match(newType)
-            .with("binary", (t) => {
+            .with("binary", () => {
                 setTracking({ tracking_type: "binary", tracking_goal: null, tracking_unit: null })
             })
-            .with("count", (t) => {
+            .with("count", () => {
                 setTracking({ tracking_type: "count", tracking_goal: 1, tracking_unit: null })
             })
-            .with("quantity", (t) => {
+            .with("quantity", () => {
                 setTracking({ tracking_type: "quantity", tracking_goal: 1, tracking_unit: "" })
             })
             .exhaustive()
