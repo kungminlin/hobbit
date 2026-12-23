@@ -15,7 +15,7 @@ function escapeLike(input: string) {
     return input.replace(/[\\%_]/g, "\\$&")
 }
 
-export function useFriends() {
+function useFriends() {
     const queryClient = useQueryClient()
     const { user } = useAuth()
     const friendsQueryKey = ["friends", user?.id]
