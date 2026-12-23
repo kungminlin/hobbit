@@ -1,5 +1,5 @@
 import type { HabitColor } from "@/lib";
-import { getDateKey, getHabitColor, HABIT_ICONS } from "@/lib";
+import { getHabitColor, HABIT_ICONS } from "@/lib";
 import type { LucideIcon } from "lucide-react"
 import { CircleCheck } from "lucide-react"
 import { cn } from "cn";

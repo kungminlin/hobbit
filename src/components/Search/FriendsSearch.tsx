@@ -1,4 +1,4 @@
-import { useFriends, useFriendSearch, useIntersectionObserver } from "@/hooks/"
+import { useFriendSearch, useIntersectionObserver } from "@/hooks/"
 import { useEffect, useState } from "react"
 import { Search } from "./Search"
 import type { FriendshipStatus } from "@/domain"
@@ -13,11 +13,10 @@ interface FriendsSearchItemProps {
     friendshipStatus: FriendshipStatus | null
 }
 
-function FriendsSearchItem({ userId, username, displayName, avatarUrl, friendshipStatus }: FriendsSearchItemProps) {
-
+function FriendsSearchItem({ username, displayName, avatarUrl }: FriendsSearchItemProps) {
     return (
         <div className="flex flex-row items-center">
-            <img src={avatarUrl ?? "/default-avatar.png"} alt={displayName} />
+            <img src={avatarUrl ?? "/default-avatar.png"} />
             <p>{displayName}</p>
             <p>@{username}</p>
         </div>

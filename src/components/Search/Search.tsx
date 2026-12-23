@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState } from "react"
 import { SearchBar } from "./SearchBar"
 import {
     Drawer,
@@ -8,8 +8,6 @@ import {
 } from "@/components/ui/drawer"
 import { match } from "ts-pattern"
 import { Skeleton } from "@/components/ui/skeleton"
-import { EmptyContainer } from "../Empty"
-import { SearchExclamationPoint } from "lucide-react"
 
 interface SearchProps<T> {
     open: boolean
