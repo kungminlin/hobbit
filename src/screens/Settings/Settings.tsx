@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib";
 import { LogOut } from "lucide-react";
+import { Notifications } from "./Notifications";
 
 
 export function Settings() {
@@ -25,7 +26,8 @@ export function Settings() {
         </div>
       </section>
 
-      {/* 3. Account & Sign Out Section */}
+      <Notifications />
+
       <section className="space-y-3">
         <div className="space-y-3 rounded-2xl border bg-card p-4 shadow-xs">
           {user?.email && (
