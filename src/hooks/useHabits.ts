@@ -85,14 +85,14 @@ export function useHabits() {
     const logMutation = useMutation({
         mutationFn: async ({
             habitId,
-            nextVal,
+            value,
         }: {
             habitId: string
-            nextVal: number
+            value: number
         }) => {
             if (!user?.id) return
 
-            if (nextVal === 0) {
+            if (value === 0) {
                 const { error } = await supabase
                     .from("habit_logs")
                     .delete()
@@ -104,14 +104,14 @@ export function useHabits() {
                         habit_id: habitId,
                         user_id: user?.id,
                         logged_at: todayKey,
-                        value: nextVal,
+                        value,
                     },
                     { onConflict: "habit_id,user_id,logged_at" }
                 )
                 if (error) throw error
             }
         },
-        onMutate: async ({ habitId, nextVal }) => {
+        onMutate: async ({ habitId, value }) => {
             await queryClient.cancelQueries({ queryKey })
             const previous = queryClient.getQueryData<HydratedHabit[]>(queryKey)
 
@@ -121,16 +121,16 @@ export function useHabits() {
 
                     const filteredMyLogs = h.my_logs.filter((l) => l.logged_at !== todayKey)
                     const nextMyLogs =
-                        nextVal > 0
-                            ? [...filteredMyLogs, { logged_at: todayKey, value: nextVal }]
+                        value > 0
+                            ? [...filteredMyLogs, { logged_at: todayKey, value }]
                             : filteredMyLogs
 
                     const filteredTodayLogs = h.today_logs.filter(
                         (l) => l.user_id !== user?.id
                     )
                     const nextTodayLogs =
-                        nextVal > 0
-                            ? [...filteredTodayLogs, { user_id: user?.id!, value: nextVal }]
+                        value > 0
+                            ? [...filteredTodayLogs, { user_id: user?.id!, value }]
                             : filteredTodayLogs
 
                     return {
@@ -177,25 +177,8 @@ export function useHabits() {
         },
     })
 
-    const logToday = (habitId: string) => {
-        const currentHabits = queryClient.getQueryData<HydratedHabit[]>(queryKey) ?? habits
-        const habit = currentHabits.find((h) => h.id === habitId)
-        if (!habit) return
-
-        const currentVal =
-            habit.my_logs.find((l) => l.logged_at === todayKey)?.value ?? 0
-        const goal = habit.tracking_goal ?? 1
-
-        const nextVal =
-            habit.tracking_type === "binary"
-                ? currentVal >= 1
-                    ? 0
-                    : 1
-                : currentVal >= goal
-                    ? 0
-                    : currentVal + 1
-
-        logMutation.mutate({ habitId, nextVal })
+    const logToday = (habitId: string, value: number) => {
+        logMutation.mutate({ habitId, value })
     }
 
     return {

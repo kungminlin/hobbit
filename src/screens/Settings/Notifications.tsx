@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { useAuth } from "@/auth"
 import { Switch } from "@/components/ui/switch"
 import { match } from "ts-pattern"
+import { SettingsSection } from "./SettingsSection"
 
 export function Notifications() {
     const { user } = useAuth()
@@ -20,20 +21,40 @@ export function Notifications() {
     )
     const [error, setError] = useState<string | null>(null)
 
-    // Sync actual PushManager subscription in the background on mount
     useEffect(() => {
         let active = true
-        getCurrentPushSubscription()
-            .then((sub) => {
-                if (active) setEnabled(Boolean(sub))
-            })
-            .catch(() => {
+
+        async function syncSubscription() {
+            if (!user?.id) return
+            if (
+                typeof window === "undefined" ||
+                !("Notification" in window) ||
+                Notification.permission !== "granted"
+            ) {
                 if (active) setEnabled(false)
-            })
+                return
+            }
+
+            try {
+                const sub = await getCurrentPushSubscription()
+                if (sub) {
+                    if (active) setEnabled(true)
+                } else {
+                    // Permission is already "granted" on iOS/browser, so re-create & save the subscription silently
+                    await enablePushNotifications(user?.id)
+                    if (active) setEnabled(true)
+                }
+            } catch (err) {
+                console.error("Push sync error:", err)
+                if (active) setEnabled(false)
+            }
+        }
+
+        syncSubscription()
         return () => {
             active = false
         }
-    }, [])
+    }, [user?.id])
 
     const handleToggle = async (nextChecked: boolean) => {
         if (!user?.id) return
@@ -65,40 +86,32 @@ export function Notifications() {
     }
 
     return (
-        <section>
-            <div className="space-y-3 rounded-2xl border bg-card p-4 shadow-xs">
-                <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Notifications
-                </h2>
-
-                <div className="space-y-2 rounded-2xl border bg-card p-4 shadow-xs">
-                    <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0 space-y-0.5">
-                            <label
-                                htmlFor="push-toggle"
-                                className="cursor-pointer text-sm font-medium"
-                            >
-                                Push Notifications
-                            </label>
-                            <p className="text-xs text-muted-foreground">
-                                {match(permission)
-                                    .with("unsupported", () => "Install Hobbit to your Home Screen to enable alerts.")
-                                    .with("denied", () => "Blocked in device Settings → Notifications → Hobbit.")
-                                    .otherwise(() => "Get notified about friend requests and daily habits.")}
-                            </p>
-                        </div>
-
-                        <Switch
-                            id="push-toggle"
-                            checked={enabled}
-                            disabled={permission === "unsupported"}
-                            onCheckedChange={handleToggle}
-                        />
-                    </div>
-
-                    {error && <p className="text-xs text-destructive">{error}</p>}
+        <SettingsSection title="Notifications">
+            <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                    <label
+                        htmlFor="push-toggle"
+                        className="cursor-pointer text-sm font-medium"
+                    >
+                        Push Notifications
+                    </label>
+                    <p className="text-xs text-muted-foreground">
+                        {match(permission)
+                            .with("unsupported", () => "Install Hobbit to your Home Screen to enable alerts.")
+                            .with("denied", () => "Blocked in device Settings → Notifications → Hobbit.")
+                            .otherwise(() => "Get notified about friend requests and daily habits.")}
+                    </p>
                 </div>
+
+                <Switch
+                    id="push-toggle"
+                    checked={enabled}
+                    disabled={permission === "unsupported"}
+                    onCheckedChange={handleToggle}
+                />
             </div>
-        </section>
+
+            {error && <p className="text-xs text-destructive">{error}</p>}
+        </SettingsSection>
     )
 }

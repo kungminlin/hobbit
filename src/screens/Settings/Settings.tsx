@@ -7,7 +7,7 @@ import { Notifications } from "./Notifications";
 
 
 export function Settings() {
-  const { user, profile, signOut } = useAuth()
+  const { profile, signOut } = useAuth()
 
   return (
     <div className="p-4 space-y-6">
@@ -28,26 +28,15 @@ export function Settings() {
 
       <Notifications />
 
-      <section className="space-y-3">
-        <div className="space-y-3 rounded-2xl border bg-card p-4 shadow-xs">
-          {user?.email && (
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Signed in as</span>
-              <span className="truncate font-medium">{user.email}</span>
-            </div>
-          )}
-
-          <Button
-            type="button"
-            variant="destructive"
-            onClick={signOut}
-            className="h-11 w-full"
-          >
-            <p>Logout</p>
-            <LogOut className="mr-2 h-4 w-4" />
-          </Button>
-        </div>
-      </section>
+      <Button
+        type="button"
+        variant="destructive"
+        onClick={signOut}
+        className="h-11 w-full"
+      >
+        <p>Logout</p>
+        <LogOut className="mr-2 h-4 w-4" />
+      </Button>
     </div>
   )
 }

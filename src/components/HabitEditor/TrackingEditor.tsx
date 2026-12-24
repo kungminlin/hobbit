@@ -55,31 +55,45 @@ export function TrackingEditor({
                     </button>
                 ))}
             </div>
-
-            {tracking.tracking_type !== "binary" && (
-                <div className="flex items-center gap-2 pt-1">
-                    <Input
-                        type="number"
-                        inputMode="decimal"
-                        min={1}
-                        placeholder="Goal"
-                        value={tracking.tracking_goal ?? 1}
-                        onChange={(e) => setTracking({ ...tracking, tracking_goal: Number(e.target.value) })}
-                        className="h-10 w-24 text-base"
-                    />
-                    {tracking.tracking_type === "quantity" ? (
+            {match(tracking)
+                .with({ tracking_type: "binary" }, () => null)
+                .with({ tracking_type: "count" }, (t) => (
+                    <div className="flex items-center gap-2 pt-1">
+                        <Input
+                            type="number"
+                            inputMode="decimal"
+                            min={1}
+                            placeholder="Goal"
+                            value={t.tracking_goal ?? 1}
+                            onChange={(e) => setTracking({ ...t, tracking_goal: Number(e.target.value) })}
+                            className="h-10 w-24 text-base"
+                        />
+                        <span className="text-sm text-muted-foreground">times per day</span>
+                    </div>
+                ))
+                .with({ tracking_type: "quantity" }, (t) => (
+                    <div className="flex items-center gap-2 pt-1">
+                        <Input
+                            type="number"
+                            inputMode="decimal"
+                            step="0.01"
+                            placeholder="Goal"
+                            value={t.tracking_goal ?? 1}
+                            onChange={(e) => setTracking({ ...t, tracking_goal: Number(e.target.value) })}
+                            className="h-10 w-24 text-base"
+                        />
                         <Input
                             type="text"
                             placeholder="Unit (e.g. oz, pages, mins)"
-                            value={tracking.tracking_unit ?? ""}
-                            onChange={(e) => setTracking({ ...tracking, tracking_unit: e.target.value })}
+                            value={t.tracking_unit ?? ""}
+                            onChange={(e) => setTracking({ ...t, tracking_unit: e.target.value })}
                             className="h-10 flex-1 text-base"
                         />
-                    ) : (
-                        <span className="text-sm text-muted-foreground">times per day</span>
-                    )}
-                </div>
-            )}
+
+                    </div>
+                ))
+                .exhaustive()
+            }
         </div>
     )
 }

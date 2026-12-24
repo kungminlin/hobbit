@@ -58,13 +58,13 @@ const trackingSchema = z.discriminatedUnion("tracking_type", [
     }),
     z.object({
         tracking_type: z.literal("count"),
-        tracking_goal: z.coerce.number().positive(),
+        tracking_goal: z.coerce.number().int().positive(),
         tracking_unit: z.null(),
     }),
     z.object({
         tracking_type: z.literal("quantity"),
         tracking_goal: z.coerce.number().positive(),
-        tracking_unit: z.string().min(1),
+        tracking_unit: z.string().nonempty(),
     }),
 ])
 

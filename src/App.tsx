@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from './auth'
-import { Grid, Login, Onboarding, Loading, Habit, Friends } from './screens'
+import { Grid, Login, Onboarding, Loading, Habit, Friends, Calendar } from './screens'
 import type { HydratedHabit } from './domain'
 import PWABadge from './PWABadge.tsx'
 import { type Tab, Toolbar } from './navigation'
@@ -25,11 +25,11 @@ function App() {
   if (activeHabit) return <Habit habit={activeHabit} onBack={() => setActiveHabit(null)} />
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="min-h-dvh h-full flex flex-col overflow-y-auto">
       {match(activeTab)
         .with("grid", () => <Grid onHabitSelected={setActiveHabit} />)
         .with("week", () => <></>)
-        .with("calendar", () => <></>)
+        .with("calendar", () => <Calendar />)
         .with("friends", () => <Friends />)
         .with("settings", () => <Settings />)
         .exhaustive()}

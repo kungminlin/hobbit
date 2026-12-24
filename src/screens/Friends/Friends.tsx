@@ -13,7 +13,7 @@ export function Friends() {
                 <div className="flex-1" />
                 <TopBarButton Icon={Search} onClick={() => setSearchOpen(true)} />
             </TopBar>
-            <div className="flex-1 p-4 w-full h-full flex flex-col gap-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+            <div className="flex-1 p-4 w-full h-full flex flex-col gap-4 pb-[calc(7rem+env(safe-area-inset-bottom))]">
                 <EmptyFriends />
             </div>
             <FriendsSearch open={searchOpen} onOpenChange={setSearchOpen} />
