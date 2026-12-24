@@ -20,9 +20,9 @@ export default defineConfig({
 
     manifest: {
       name: 'Hobbit',
-      short_name: 'hobbit',
+      short_name: 'Hobbit',
       description: 'Hobbit',
-      theme_color: '#ffffff',
+      theme_color: '#d78d8d',
     },
 
     injectManifest: {
