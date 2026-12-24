@@ -39,7 +39,7 @@ export function CalendarMonth({ habit, year, month }: MonthProps) {
 
     return (
         <div className="flex flex-col p-3 rounded-xl border-1 border-gray-200 items-center gap-4">
-            <p className="font-semibold uppercase text-sm text-muted-foreground">{habit.name}</p>
+            <p style={{color: `var(--color-${getHabitColor(habit.color).active})`}} className="font-semibold">{habit.name}</p>
             <div className="inline-grid grid-cols-7 gap-1.5">
                 {days.map((day) => {
                     const dateKey = getDateKey(day)
